@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" id="themeMeta" content="#eef2f7"><title>蛋仔岛 · 经典贪吃蛇派对</title><script>(function(){try{var k='pixel-snake-theme-v1',s=localStorage.getItem(k),d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches,r=document.documentElement;r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light'}catch(e){}})()</script><link rel="preconnect" href="https://ipv4.linyun.host" crossorigin><link rel="stylesheet" href="https://ipv4.linyun.host:62343/proxy/jjc/eggy/static/app.9901a57b3e.css"></head>
+<body>
+<div id="shell">
+<header><div class="wordmark"><span class="wmtok"><img id="wordToken" alt=""></span><b>蛋仔岛</b><i>×</i><em>像素贪吃蛇</em></div><div class="tools"><button class="beanpill" data-act="shop" title="金豆子商城（单机模拟，无真实扣费）" aria-label="打开金豆子商城"><i class="beanico"></i><b id="beanBal">60</b><em id="beanDot" class="ndot" hidden></em></button><button id="chatLobbyBtn" class="toolic" data-act="chat" title="聊天（全服 / 私人）" aria-label="打开聊天"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.35-4.1-1L3 20l1.1-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg><b id="lobbyChatBadge" class="nbadge" hidden></b></button><button id="themeToggle" class="themebtn" data-act="theme" type="button"></button><button id="sound" title="声音" aria-label="声音"></button><button id="full" title="全屏" aria-label="全屏"></button></div><span id="status">单机派对</span></header>
+<main>
+<div class="panel avatar"><div class="avtop"><div class="namebar"><strong id="nickname"></strong><button class="idbtn" data-act="profile" title="查看我的名片">名片</button></div><div class="avstats"><span>最高分 <b id="best"></b></span><span>最长 <b id="long"></b></span><span class="coinchip"><i></i><b id="coins">0</b></span></div></div><div class="avstage"><canvas id="hero" width="620" height="600"></canvas><button class="avcover" data-act="profile" aria-label="查看我的名片" title="点击查看我的名片"></button><span class="stagehint">查看名片</span></div><div class="roster" id="roster"></div></div>
+<section class="panel endless"><button class="guide" data-help="endless" title="玩法教程"></button><div class="endless-txt"><h1>经典无尽</h1><p>不限时生存，挑战最高分</p><span class="charline" id="charTag"></span><p class="skillbrief" id="charBrief"></p></div><canvas id="snakePreview" width="440" height="260" aria-hidden="true"></canvas><button data-start="endless" class="primary" id="play">开始派对</button></section>
+<button class="panel side fun" data-act="fun"><strong>娱乐模式</strong><span>6 种趣味玩法</span><canvas width="260" height="180" data-cover="fun"></canvas></button>
+<button class="panel side solo" data-act="team"><strong>自由组队</strong><span id="teamCardSub">建房邀人机队友开黑</span><canvas width="260" height="180" data-cover="room"></canvas></button>
+<button class="panel quest" data-act="box" aria-label="蛋仔盲盒机"><span class="qtitle"><b>蛋仔盲盒机</b><small>每次 30 金币，必得奖励</small><span class="qbal">我的金币 <b id="boxCoin">0</b></span></span><span class="qmachine"><span class="qglass"><img id="boxHead" alt=""></span><span class="qbase"></span></span></button>
+<button class="panel codex" data-act="items"><div class="cxtxt"><strong>蛋仔图鉴</strong><span>六小只档案、道具、成就与任务</span></div><div id="badges"></div><span class="carrow">›</span></button>
+<button class="panel chatprev" id="chatPreview" data-act="chatPreview" type="button" aria-label="查看最新消息，进入聊天室"><span class="cpv-in" id="chatPreviewIn"></span></button>
+<nav class="panel"></nav>
+</main></div>
+<canvas id="field" hidden></canvas><div id="hud" hidden><div id="island"><div id="score"></div><div id="hint"></div></div><button id="pause" aria-label="暂停游戏" title="暂停游戏"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="pointer-events:none"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg><span style="pointer-events:none">暂停</span></button><button id="hudChat" aria-label="打开聊天" title="聊天（打开时自动暂停本局）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="pointer-events:none"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.35-4.1-1L3 20l1.1-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg><span style="pointer-events:none">聊天</span><b id="hudChatBadge" class="nbadge" hidden></b></button><div id="hudChatFeed" class="hcfeed" hidden></div><button id="boost">加速<small>长按</small></button><div id="pad"></div></div>
+<dialog id="pop"></dialog><div id="toast" hidden></div>
+<script src="https://ipv4.linyun.host:62343/proxy/jjc/eggy/static/assets.ed6614be16.js"></script><script src="https://ipv4.linyun.host:62343/proxy/jjc/eggy/static/vm.fbea0ee4b2.js"></script><script src="https://ipv4.linyun.host:62343/proxy/jjc/eggy/static/game.4d047dff14.js"></script><!-- MIT License
+
+Copyright © 2017 Benoit Giannangeli
+Copyright © 2017-2018 Daurnimator
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></body></html>
